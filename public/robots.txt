@@ -1,0 +1,6 @@
+# Staging preview configuration — update to Allow: / before production launch
+User-agent: *
+Disallow: /
+
+# Production sitemap reference:
+Sitemap: https://regencypucollege.com/sitemap.xml

@@ -1,0 +1,25 @@
+:root {
+  /* Regency Burgundy Brand Palette */
+  --color-burgundy: #702C3B;
+  --color-burgundy-deep: #58202D;
+  --color-rosewood: #963F50;
+  --color-gold: #C7A66A;
+  --color-gold-accessible: #7F602A;
+  --color-ivory: #FBF6EF;
+  --color-ivory-muted: #F3ECE1;
+  --color-ivory-border: #E5D9C8;
+  --color-plum: #38282B;
+  --color-plum-soft: #594549;
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-reveal: 650ms;
+
+  /* Layout */
+  --container-max: 84rem;
+  --header-height: 5rem;
+}
