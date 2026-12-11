@@ -7,6 +7,7 @@ import { MobileStickyActionBar } from '@/components/navigation/MobileStickyActio
 import { PageTransition } from '@/components/layout/PageTransition';
 import { Footer } from '@/components/layout/Footer';
 import { RouteSkeleton } from '@/components/ui/RouteSkeleton';
+import { PreviewSessionGuard } from '@/components/preview/PreviewSessionGuard';
 import { HomePage } from '@/pages/HomePage';
 
 const AboutRegencyPage = lazy(() =>
@@ -94,7 +95,8 @@ export function App() {
 
   return (
     <BrowserRouter>
-      <SmoothScrollProvider>
+      <PreviewSessionGuard>
+        <SmoothScrollProvider>
         <Preloader onComplete={handlePreloaderComplete} />
 
         {/* Skip Link for WCAG Keyboard Accessibility */}
@@ -152,10 +154,11 @@ export function App() {
               <Route path="/parent-counsel/*" element={<ParentCounselPage />} />
               <Route path="/career/*" element={<CareerPage />} />
 
-              {/* Achievements, Testimonials, Events, Gallery, Contact */}
+              {/* Achievements, Community Stories, Events, Gallery, Contact */}
               <Route path="/achievements/*" element={<AchievementsPage />} />
               <Route path="/toppers/*" element={<ToppersPage />} />
-              <Route path="/testimonials/*" element={<TestimonialsPage />} />
+              <Route path="/community-stories/*" element={<TestimonialsPage />} />
+              <Route path="/testimonials/*" element={<Navigate to="/community-stories/" replace />} />
               <Route path="/events" element={<EventsPage />} />
               <Route path="/events/:slug/*" element={<EventDetailPage />} />
               <Route path="/gallery/*" element={<GalleryPage />} />
@@ -175,6 +178,7 @@ export function App() {
         <Footer />
         <MobileStickyActionBar />
       </SmoothScrollProvider>
+      </PreviewSessionGuard>
     </BrowserRouter>
   );
 }

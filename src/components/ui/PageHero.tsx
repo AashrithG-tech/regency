@@ -17,7 +17,7 @@ interface PageHeroProps {
 
 export function PageHero({ eyebrow, titleLines, subtitle, breadcrumbs }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden bg-[#702C3B] text-[#FBF6EF] pt-36 pb-16 sm:pt-44 sm:pb-24">
+    <section className="relative overflow-hidden bg-[#702C3B] text-[#FBF6EF] pt-24 pb-12 sm:pt-28 sm:pb-16">
       {/* Subtle architectural linework */}
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(199,166,106,0.16)_0%,transparent_55%)]"
@@ -68,11 +68,11 @@ export function PageHero({ eyebrow, titleLines, subtitle, breadcrumbs }: PageHer
           lines={titleLines}
           immediate
           delay={0.05}
-          className="mt-4 font-editorial font-semibold text-section-title sm:text-[clamp(2.75rem,5vw,4.75rem)] text-[#FBF6EF]"
+          className="mt-3 font-editorial font-semibold text-section-title sm:text-[clamp(2.25rem,3.6vw,3.35rem)] text-[#FBF6EF]"
         />
 
         <RevealText immediate delay={0.18} yOffset={14}>
-          <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-[#FBF6EF]/85">
+          <p className="mt-3.5 max-w-2xl text-[15px] sm:text-base leading-relaxed text-[#FBF6EF]/85">
             {subtitle}
           </p>
         </RevealText>

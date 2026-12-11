@@ -6,10 +6,11 @@ import { AcademicProgrammesSection } from '@/components/home/AcademicProgrammesS
 import { WhyRegencySection } from '@/components/home/WhyRegencySection';
 import { PrincipalMessageSection } from '@/components/home/PrincipalMessageSection';
 import { CampusFacilitiesSection } from '@/components/home/CampusFacilitiesSection';
+import { DisciplineSection } from '@/components/home/DisciplineSection';
 import { CampusLifeSection } from '@/components/home/CampusLifeSection';
 import { AchievementsSection } from '@/components/home/AchievementsSection';
-import { StudentVoicesSection } from '@/components/sections/StudentVoicesSection';
-import { ParentTestimonialsSection } from '@/components/sections/ParentTestimonialsSection';
+import { TestimonialsSection } from '@/components/sections/TestimonialsSection';
+import { GallerySection } from '@/components/home/GallerySection';
 import { EventsSection } from '@/components/home/EventsSection';
 import { AdmissionCTA } from '@/components/sections/AdmissionCTA';
 
@@ -34,10 +35,11 @@ export function HomePage({ preloaderDone }: HomePageProps) {
       <WhyRegencySection />
       <PrincipalMessageSection />
       <CampusFacilitiesSection />
+      <DisciplineSection />
       <CampusLifeSection />
       <AchievementsSection />
-      <StudentVoicesSection />
-      <ParentTestimonialsSection />
+      <TestimonialsSection />
+      <GallerySection />
       <EventsSection />
       <AdmissionCTA />
     </>

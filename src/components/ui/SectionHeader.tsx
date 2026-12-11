@@ -39,13 +39,13 @@ export function SectionHeader({
       <AnimatedHeading
         as={as}
         lines={lines}
-        className={`mt-4 font-editorial font-semibold text-section-title ${headingColor}`}
+        className={`mt-3 font-editorial font-semibold text-section-title ${headingColor}`}
         delay={0.05}
       />
 
       {subtitle && (
         <RevealText delay={0.18} yOffset={16}>
-          <p className={`mt-5 text-base sm:text-lg leading-relaxed ${subtitleColor}`}>{subtitle}</p>
+          <p className={`mt-3.5 text-[15px] sm:text-base leading-relaxed ${subtitleColor}`}>{subtitle}</p>
         </RevealText>
       )}
     </div>

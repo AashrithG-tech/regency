@@ -1,158 +1,172 @@
-export interface WrittenTestimonial {
-  id: string;
-  author: string;
-  relationship: string;
-  batchOrYear?: string;
-  quote: string;
-  portraitSrc?: string;
-  portraitAlt?: string;
-  historicalContext?: string;
-  approved: boolean;
-}
+export type TestimonialRole = 'Parent' | 'Student' | 'Teacher';
+export type TestimonialMediaType = 'video' | 'image' | 'written';
 
-export interface ImageTestimonial {
+export interface UnifiedTestimonial {
   id: string;
-  label: string;
-  title: string;
-  parentName?: string;
-  relationship?: string;
-  imageSrc: string;
-  alt: string;
-  orientation: 'portrait' | 'landscape' | 'square';
-  recommendedDimensions: string;
-  transcript?: string;
-  approved: boolean;
-}
-
-export interface ParentVideoTestimonial {
-  id: string;
-  title: string;
-  parentName: string;
-  relationship: string;
-  duration?: string;
+  name: string;
+  role: TestimonialRole;
+  designationOrCourse?: string;
+  mediaType: TestimonialMediaType;
   orientation: 'portrait' | 'landscape';
-  thumbnailSrc: string;
-  thumbnailAlt: string;
+  imageSrc?: string;
+  imageAlt: string;
   videoSrc?: string;
   externalVideoUrl?: string;
+  duration?: string;
+  quote?: string;
   transcript?: string;
   captionsSrc?: string;
-  approved: boolean;
+  historicalContext?: string;
+  /** Set true when real/approved asset or statement is ready for production */
+  published: boolean;
+  /** Marks development placeholder entries before real media is supplied */
+  isPlaceholder?: boolean;
 }
 
 /**
- * Genuine written testimonials preserved from the original Regency PU College website.
- * Add newly approved parent testimonials here without modifying layout components.
+ * Unified Testimonials Configuration (Parents, Students, and Teachers).
+ * All media types coexist inside the single Coverflow carousel.
+ * Replace placeholder `imageSrc` / `videoSrc` paths with real assets under:
+ *   public/images/testimonials/...
+ *   public/videos/testimonials/...
  */
-export const WRITTEN_TESTIMONIALS: WrittenTestimonial[] = [
+export const UNIFIED_TESTIMONIALS: UnifiedTestimonial[] = [
   {
-    id: 'sandhya-jain',
-    author: 'Sandhya Jain',
-    relationship: 'Parent',
+    id: 'parent-sandhya-jain',
+    name: 'Sandhya Jain',
+    role: 'Parent',
+    designationOrCourse: 'Regency PU College Parent',
+    mediaType: 'written',
+    orientation: 'portrait',
+    imageSrc: '/images/testimonials/parent-01.webp',
+    imageAlt: 'Written testimonial from parent Sandhya Jain',
     quote:
       'Top ten ranked college in Bangalore. College has a very good infrastructure with good playground. The teaching and non-teaching staff are very efficient and easily approachable.',
-    portraitSrc: '/images/testimonials/parents/parent-01.webp',
-    portraitAlt: 'Parent testimonial portrait placeholder — Sandhya Jain',
-    historicalContext: 'Published testimonial from original institution website',
-    approved: true,
+    historicalContext: 'Published on official college website',
+    published: true,
+    isPlaceholder: false,
   },
   {
-    id: 'aishwariya',
-    author: 'Aishwariya',
-    relationship: 'Parent',
-    batchOrYear: 'Vidyaranyapura Campus',
-    quote:
-      'We are the proud parents of The Regency Public College, Vidyaranyapura. Regency is among the top ten ranked college in Bangalore, rated as per Times School Survey 2020–2021.',
-    portraitSrc: '/images/testimonials/parents/parent-02.webp',
-    portraitAlt: 'Parent testimonial portrait placeholder — Aishwariya',
-    historicalContext: 'Refers to Times School Survey 2020–2021',
-    approved: true,
-  },
-];
-
-/**
- * Image-based parent testimonials (designed posters, handwritten notes, or feedback cards).
- * Rendered with object-fit: contain so embedded testimonial text is never cropped.
- */
-export const IMAGE_TESTIMONIALS: ImageTestimonial[] = [
-  {
-    id: 'parent-img-01',
-    label: 'Parent Testimonial Image 01',
-    title: 'Parent Testimonial Image 01',
-    relationship: 'Science / Commerce Parent Feedback',
-    imageSrc: '/images/testimonials/parents/testimonial-image-01.webp',
-    alt: 'Parent Testimonial Image 01 — Designed parent feedback card placeholder',
+    id: 'student-interview-01',
+    name: 'Student Testimonial 01',
+    role: 'Student',
+    designationOrCourse: 'Science — PCMB / PCMC (Configurable)',
+    mediaType: 'video',
     orientation: 'portrait',
-    recommendedDimensions: '1080 × 1350 px (4:5 Poster)',
-    transcript: 'Transcript will accompany the approved parent testimonial poster once provided by college management.',
-    approved: false,
+    imageSrc: '/images/testimonials/student-01.webp',
+    imageAlt: 'Student video testimonial 01 portrait placeholder',
+    videoSrc: '/videos/testimonials/student-01.mp4',
+    duration: 'Duration TBD',
+    transcript:
+      'Student reflection on laboratory practicals, faculty mentorship, and Pre-University transition. Video recording pending institutional upload and student consent.',
+    published: false,
+    isPlaceholder: true,
   },
-  {
-    id: 'parent-img-02',
-    label: 'Parent Testimonial Image 02',
-    title: 'Parent Testimonial Image 02',
-    relationship: 'Parent Feedback Card',
-    imageSrc: '/images/testimonials/parents/testimonial-image-02.webp',
-    alt: 'Parent Testimonial Image 02 — Landscape parent feedback card placeholder',
-    orientation: 'landscape',
-    recommendedDimensions: '1280 × 960 px (4:3 Poster)',
-    transcript: 'Transcript will accompany the approved parent testimonial card once provided by college management.',
-    approved: false,
-  },
-  {
-    id: 'parent-img-03',
-    label: 'Parent Testimonial Image 03',
-    title: 'Parent Testimonial Image 03',
-    relationship: 'Parent Appreciation Note',
-    imageSrc: '/images/testimonials/parents/testimonial-image-03.webp',
-    alt: 'Parent Testimonial Image 03 — Parent appreciation message placeholder',
-    orientation: 'portrait',
-    recommendedDimensions: '1080 × 1350 px (4:5 Poster)',
-    transcript: 'Transcript will accompany the approved parent appreciation note once provided by college management.',
-    approved: false,
-  },
-  {
-    id: 'parent-img-04',
-    label: 'Parent Testimonial Image 04',
-    title: 'Parent Testimonial Image 04',
-    relationship: 'Parent Review Visual',
-    imageSrc: '/images/testimonials/parents/testimonial-image-04.webp',
-    alt: 'Parent Testimonial Image 04 — Parent review visual placeholder',
-    orientation: 'landscape',
-    recommendedDimensions: '1280 × 960 px (4:3 Poster)',
-    transcript: 'Transcript will accompany the approved parent review visual once provided by college management.',
-    approved: false,
-  },
-];
-
-/**
- * Recorded parent video testimonials.
- * Supports local MP4 paths under `public/videos/testimonials/parents/` or approved external video URLs.
- * Leave `videoSrc` and `externalVideoUrl` undefined until approved recordings are supplied.
- */
-export const PARENT_VIDEO_TESTIMONIALS: ParentVideoTestimonial[] = [
   {
     id: 'parent-video-01',
-    title: 'Parent Video Testimonial 01 — Academic Discipline & Mentorship',
-    parentName: 'Parent Name (Pending Approval)',
-    relationship: 'Science Stream Parent',
+    name: 'Parent Video 01',
+    role: 'Parent',
+    designationOrCourse: 'Parent Reflection (Configurable)',
+    mediaType: 'video',
+    orientation: 'portrait',
+    imageSrc: '/images/testimonials/parent-02.webp',
+    imageAlt: 'Parent video testimonial 01 portrait placeholder',
+    videoSrc: '/videos/testimonials/parent-01.mp4',
     duration: 'Duration TBD',
-    orientation: 'landscape',
-    thumbnailSrc: '/images/testimonials/parents/parent-video-thumbnail-01.webp',
-    thumbnailAlt: 'Parent video testimonial 01 thumbnail placeholder',
-    transcript: 'Video transcript and captions will be attached once the official parent video recording is supplied.',
-    approved: false,
+    transcript:
+      'Parent perspective on academic discipline, attendance monitoring, and supportive communication. Video recording pending upload.',
+    published: false,
+    isPlaceholder: true,
   },
   {
-    id: 'parent-video-02',
-    title: 'Parent Video Testimonial 02 — Supportive Campus Environment',
-    parentName: 'Parent Name (Pending Approval)',
-    relationship: 'Commerce Stream Parent',
-    duration: 'Duration TBD',
+    id: 'parent-aishwariya',
+    name: 'Aishwariya',
+    role: 'Parent',
+    designationOrCourse: 'Vidyaranyapura Campus',
+    mediaType: 'written',
     orientation: 'portrait',
-    thumbnailSrc: '/images/testimonials/parents/parent-video-thumbnail-02.webp',
-    thumbnailAlt: 'Parent video testimonial 02 portrait thumbnail placeholder',
-    transcript: 'Video transcript and captions will be attached once the official parent video recording is supplied.',
-    approved: false,
+    imageSrc: '/images/testimonials/parent-03.webp',
+    imageAlt: 'Written testimonial from parent Aishwariya',
+    quote:
+      'We are the proud parents of The Regency Public College, Vidyaranyapura. Regency is among the top ten ranked college in Bangalore, rated as per Times School Survey 2020–2021.',
+    historicalContext: 'Times School Survey 2020–2021',
+    published: true,
+    isPlaceholder: false,
+  },
+  {
+    id: 'teacher-reflection-01',
+    name: 'Faculty Testimonial 01',
+    role: 'Teacher',
+    designationOrCourse: 'Department Lecturer (Configurable)',
+    mediaType: 'video',
+    orientation: 'landscape',
+    imageSrc: '/images/testimonials/teacher-01.webp',
+    imageAlt: 'Teacher testimonial video 01 placeholder',
+    videoSrc: '/videos/testimonials/teacher-01.mp4',
+    duration: 'Duration TBD',
+    transcript:
+      'Faculty perspective on student-centric mentoring, holistic growth, and Karnataka PUC Board preparation. Video recording pending upload.',
+    published: false,
+    isPlaceholder: true,
+  },
+  {
+    id: 'parent-feedback-poster-01',
+    name: 'Parent Feedback Card 01',
+    role: 'Parent',
+    designationOrCourse: 'Approved Parent Note (Image)',
+    mediaType: 'image',
+    orientation: 'portrait',
+    imageSrc: '/images/testimonials/parent-feedback-01.webp',
+    imageAlt: 'Parent feedback poster 01 placeholder — displayed without text cropping',
+    transcript:
+      'Full text transcript of the approved parent feedback card will appear here alongside the poster.',
+    published: false,
+    isPlaceholder: true,
+  },
+  {
+    id: 'student-interview-02',
+    name: 'Student Testimonial 02',
+    role: 'Student',
+    designationOrCourse: 'Commerce — CEBA / Tally (Configurable)',
+    mediaType: 'video',
+    orientation: 'portrait',
+    imageSrc: '/images/testimonials/student-02.webp',
+    imageAlt: 'Student video testimonial 02 portrait placeholder',
+    videoSrc: '/videos/testimonials/student-02.mp4',
+    duration: 'Duration TBD',
+    transcript:
+      'Student experience covering Commerce studies, Tally practicals, cultural events, and campus sports. Video recording pending upload and consent.',
+    published: false,
+    isPlaceholder: true,
+  },
+  {
+    id: 'parent-feedback-poster-02',
+    name: 'Parent Feedback Card 02',
+    role: 'Parent',
+    designationOrCourse: 'Approved Parent Note (Image)',
+    mediaType: 'image',
+    orientation: 'landscape',
+    imageSrc: '/images/testimonials/parent-feedback-02.webp',
+    imageAlt: 'Parent feedback poster 02 placeholder — landscape feedback card',
+    transcript:
+      'Full text transcript of the approved parent feedback card will appear here alongside the poster.',
+    published: false,
+    isPlaceholder: true,
   },
 ];
+
+/**
+ * In production, automatically hides unpublished placeholder entries once at least one
+ * real media entry is published, or exposes all configurable slots in development/preview
+ * when no real media videos/posters have been uploaded yet.
+ */
+export function getActiveTestimonials(): UnifiedTestimonial[] {
+  const realMediaCount = UNIFIED_TESTIMONIALS.filter(
+    (t) => t.published && (t.mediaType === 'video' || t.mediaType === 'image'),
+  ).length;
+
+  if (!import.meta.env.DEV && realMediaCount > 0) {
+    return UNIFIED_TESTIMONIALS.filter((t) => t.published);
+  }
+  return UNIFIED_TESTIMONIALS;
+}

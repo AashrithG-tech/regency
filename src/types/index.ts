@@ -51,6 +51,7 @@ export interface AcademicProgramme {
   title: string;
   fullTitle: string;
   tagline: string;
+  shortSummary: string;
   description: string;
   subjects: string[];
   careerPathways: string[];

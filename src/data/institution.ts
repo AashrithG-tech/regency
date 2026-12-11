@@ -180,32 +180,55 @@ export const WHY_CHOOSE_REGENCY = [
   {
     title: 'Individual Attention',
     description:
-      'Manageable classroom mentorship where faculty identify each learner’s academic strengths and bridge conceptual gaps early.',
+      'Focused classroom mentorship that identifies each learner’s academic strengths early.',
   },
   {
     title: 'Dedicated Attendance Monitoring',
     description:
-      'Consistent daily attendance tracking and timely communication with parents to uphold punctuality and academic continuity.',
+      'Daily attendance tracking with timely parent communication to uphold continuity.',
   },
   {
     title: 'In-House Counselling Support',
     description:
-      'Structured student and parent counselling to support emotional well-being, study habits, and informed career decision-making.',
+      'Structured guidance supporting student wellbeing, study habits, and career clarity.',
   },
   {
-    title: 'Experienced & Connected Faculty',
+    title: 'Experienced Faculty',
     description:
-      'Long-serving subject lecturers bringing 5 to 20 years of classroom and board-preparation expertise across Science, Commerce, Languages, and Computing.',
+      'Subject lecturers bringing 5 to 20 years of Karnataka PU Board expertise.',
   },
   {
-    title: 'Disciplined, Student-Centric Learning',
+    title: 'Academic Excellence & Holistic Development',
     description:
-      'A calm, structured campus culture that balances high expectations of decorum with approachable, encouraging faculty support.',
+      'Rigorous board and entrance preparation balanced with clubs, sports, and cultural life.',
   },
   {
-    title: 'Holistic Development & Character Building',
+    title: 'Character Building & Disciplined Learning',
     description:
-      'Co-curricular clubs, sports meets, science exhibitions, and community programmes that develop confident, well-rounded young adults.',
+      'A calm, student-centric campus culture grounded in decorum, respect, and responsibility.',
+  },
+];
+
+export const HOMEPAGE_DISCIPLINE_PRINCIPLES = [
+  {
+    label: 'Regular Attendance',
+    note: 'Consistent classroom presence and punctual arrival every academic day.',
+  },
+  {
+    label: 'Responsible Behaviour',
+    note: 'Courteous conduct, neat uniform standards, and care for campus spaces.',
+  },
+  {
+    label: 'Academic Commitment',
+    note: 'Focused preparation for classroom assessments and PU Board examinations.',
+  },
+  {
+    label: 'Respect & Integrity',
+    note: 'Honesty in scholarship and mutual respect across students and faculty.',
+  },
+  {
+    label: 'Student Accountability',
+    note: 'Ownership of learning habits alongside active parent-college partnership.',
   },
 ];
 

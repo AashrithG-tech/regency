@@ -2,6 +2,19 @@ import type { FacilityItem } from '@/types';
 
 export const FACILITIES: FacilityItem[] = [
   {
+    id: 'campus-building',
+    title: 'Regency PU College Campus',
+    category: 'Campus & Transport',
+    summary:
+      'Multi-storey academic campus in AMS Extension, Vidyaranyapura, housing dedicated Science and Commerce blocks, laboratories, library, and student courtyards.',
+    details: [
+      'Disciplined, accessible campus situated in North Bengaluru',
+      'Dedicated academic floors with ventilated lecture halls and laboratories',
+      'Parent reception, admissions desk, and landscaped courtyard spaces',
+    ],
+    imageId: 'campusHero',
+  },
+  {
     id: 'classrooms',
     title: 'Well-Designed Classrooms',
     category: 'Academic Spaces',
@@ -147,6 +160,14 @@ export const FACILITIES: FacilityItem[] = [
 ];
 
 export const CAMPUS_LIFE_ACTIVITIES = [
+  {
+    id: 'classroom-learning',
+    title: 'Focused Classroom Learning',
+    subtitle: 'Interactive Lectures, Digital Aids & Academic Discipline',
+    description:
+      'Well-lit, structured classrooms bring Science and Commerce cohorts together for attentive faculty-led instruction, visual presentations, and regular mentoring.',
+    imageId: 'classrooms',
+  },
   {
     id: 'sports',
     title: 'Athletics & Team Sports',

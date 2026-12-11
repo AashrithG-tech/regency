@@ -6,7 +6,7 @@ import { RevealText } from '@/components/animations/RevealText';
 
 export function AdmissionCTA() {
   return (
-    <section className="relative overflow-hidden bg-[#702C3B] text-[#FBF6EF] py-20 sm:py-28">
+    <section className="relative overflow-hidden bg-[#702C3B] text-[#FBF6EF] py-14 sm:py-20">
       <div
         className="pointer-events-none absolute inset-6 border border-[#C7A66A]/20"
         aria-hidden="true"

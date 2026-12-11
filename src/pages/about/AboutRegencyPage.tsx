@@ -74,8 +74,9 @@ export function AboutRegencyPage() {
             <div className="lg:col-span-6">
               <RevealImage>
                 <ImagePlaceholder
-                  imageId="campusAerial"
-                  aspectClass="aspect-[16/10]"
+                  imageId="campusHero"
+                  aspectClass="aspect-[3/2]"
+                  imgClassName="object-[center_42%]"
                   variant="light"
                 />
               </RevealImage>

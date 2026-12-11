@@ -47,7 +47,7 @@ export function HeroSection({ ready, videoSrc }: HeroSectionProps) {
   return (
     <section
       ref={sectionRef}
-      className="relative flex min-h-[92vh] sm:min-h-screen items-end overflow-hidden bg-[#38282B] text-[#FBF6EF] pt-36 pb-16 sm:pt-44 sm:pb-24"
+      className="relative flex min-h-[80vh] sm:min-h-[86vh] items-end overflow-hidden bg-[#38282B] text-[#FBF6EF] pt-24 pb-12 sm:pt-28 sm:pb-16"
     >
       {/* Background Media Layer (supports future high-res image or optional video) */}
       <div
@@ -78,15 +78,20 @@ export function HeroSection({ ready, videoSrc }: HeroSectionProps) {
               variant="burgundy"
               priority
               decorativeBackground
+              imgClassName="object-[60%_38%] sm:object-[center_42%]"
               className="border-0"
             />
           </motion.div>
         )}
       </div>
 
-      {/* Tasteful Burgundy & Dark Plum Scrim for Editorial Readability */}
+      {/* Controlled Burgundy & Dark Plum Gradient Scrim — preserves building visibility while ensuring WCAG contrast */}
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#38282B]/95 via-[#702C3B]/75 to-[#38282B]/65"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2A181C]/90 via-[#59212F]/48 to-[#2A181C]/42"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#2A181C]/82 via-[#59212F]/45 to-transparent"
         aria-hidden="true"
       />
       <div
@@ -136,7 +141,7 @@ export function HeroSection({ ready, videoSrc }: HeroSectionProps) {
               initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
               animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
               transition={{ duration: 0.65, delay: 0.34, ease: EDITORIAL_EASE }}
-              className="mt-5 font-editorial italic text-2xl sm:text-3xl text-[#C7A66A]"
+              className="mt-4 font-editorial italic text-xl sm:text-2xl text-[#C7A66A]"
             >
               {INSTITUTION.motto}
             </motion.p>
@@ -146,7 +151,7 @@ export function HeroSection({ ready, videoSrc }: HeroSectionProps) {
               initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
               animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
               transition={{ duration: 0.65, delay: 0.42, ease: EDITORIAL_EASE }}
-              className="mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-[#FBF6EF]/88"
+              className="mt-3.5 max-w-xl text-[15px] sm:text-base leading-relaxed text-[#FBF6EF]/88"
             >
               Discover an education that combines academic excellence, holistic development and
               strong values, preparing students for their next chapter.
@@ -157,11 +162,11 @@ export function HeroSection({ ready, videoSrc }: HeroSectionProps) {
               initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
               animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
               transition={{ duration: 0.65, delay: 0.52, ease: EDITORIAL_EASE }}
-              className="mt-8 flex flex-wrap items-center gap-4"
+              className="mt-6 flex flex-wrap items-center gap-3.5"
             >
               <Link
                 to="/apply-online/"
-                className="group inline-flex min-h-[48px] items-center gap-3 bg-[#FBF6EF] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#702C3B] hover:bg-[#C7A66A] hover:text-[#38282B] transition-colors"
+                className="group inline-flex min-h-[44px] items-center gap-2.5 bg-[#FBF6EF] px-5 py-3 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-[#702C3B] hover:bg-[#C7A66A] hover:text-[#38282B] transition-colors"
               >
                 <span>Apply for Admission</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -169,7 +174,7 @@ export function HeroSection({ ready, videoSrc }: HeroSectionProps) {
 
               <Link
                 to="/course-offered/"
-                className="group inline-flex min-h-[48px] items-center gap-3 border border-[#C7A66A]/65 bg-[#38282B]/40 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#FBF6EF] hover:border-[#FBF6EF] hover:bg-[#702C3B]/80 transition-colors"
+                className="group inline-flex min-h-[44px] items-center gap-2.5 border border-[#C7A66A]/65 bg-[#38282B]/40 px-5 py-3 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-[#FBF6EF] hover:border-[#FBF6EF] hover:bg-[#702C3B]/80 transition-colors"
               >
                 <Compass className="h-4 w-4 text-[#C7A66A]" aria-hidden="true" />
                 <span>Explore Our Programmes</span>

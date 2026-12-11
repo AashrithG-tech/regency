@@ -50,7 +50,7 @@ export const PRIMARY_NAVIGATION: NavGroup[] = [
     children: [
       { label: 'Academic Achievements', path: '/achievements/', description: 'Board honours, Pratibha Puraskar & K-CET merit' },
       { label: 'Toppers', path: '/toppers/', description: 'Science & Commerce toppers showcase' },
-      { label: 'Testimonials & Student Voices', path: '/testimonials/', description: 'Parent reflections & student interview videos' },
+      { label: 'Community Stories', path: '/community-stories/', description: 'Reflections from parents, students & educators' },
       { label: 'Events & Updates', path: '/events/', description: 'Campus announcements, workshops & archived highlights' },
       { label: 'Gallery', path: '/gallery/', description: 'Categorised campus & student life gallery' },
     ],
@@ -83,7 +83,7 @@ export const FOOTER_COLUMNS = {
     { label: 'Rules & Regulations', path: '/rules-and-regulations/' },
     { label: 'Facilities & Transport', path: '/facilities/' },
     { label: 'Achievements & Toppers', path: '/achievements/' },
-    { label: 'Testimonials', path: '/testimonials/' },
+    { label: 'Community Stories', path: '/community-stories/' },
     { label: 'Gallery & Events', path: '/gallery/' },
     { label: 'Contact Us', path: '/contact-us/' },
   ],

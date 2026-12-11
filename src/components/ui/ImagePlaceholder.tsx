@@ -10,6 +10,7 @@ interface ImagePlaceholderProps {
   priority?: boolean;
   showCaptionBadge?: boolean;
   objectPosition?: string;
+  imgClassName?: string;
   decorativeBackground?: boolean;
 }
 
@@ -27,6 +28,7 @@ export function ImagePlaceholder({
   priority = false,
   showCaptionBadge = false,
   objectPosition = 'center',
+  imgClassName = '',
   decorativeBackground = false,
 }: ImagePlaceholderProps) {
   const meta = IMAGE_MANIFEST[imageId] ?? {
@@ -78,7 +80,7 @@ export function ImagePlaceholder({
           onError={() => setLoadState('fallback')}
           className={`h-full w-full object-cover transition-all duration-700 ${
             loadState === 'loaded' ? 'opacity-100 scale-100' : 'opacity-0 scale-[1.02]'
-          }`}
+          } ${imgClassName}`}
         />
       )}
 

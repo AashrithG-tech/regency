@@ -8,7 +8,7 @@ import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder';
 
 export function DiscoverRegencySection() {
   return (
-    <section id="discover-regency" className="bg-[#FBF6EF] py-20 sm:py-28 border-b border-[#E5D9C8]">
+    <section id="discover-regency" className="bg-[#FBF6EF] py-14 sm:py-20 border-b border-[#E5D9C8]">
       <div className="mx-auto max-w-[84rem] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 lg:items-center">
           {/* Left Portrait Architectural Image */}

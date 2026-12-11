@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, ChevronDown, Mail, Menu, Phone } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Menu } from 'lucide-react';
 import { BrandCrest } from '@/components/ui/BrandCrest';
 import { MobileMenu } from '@/components/navigation/MobileMenu';
 import { INSTITUTION } from '@/data/institution';
@@ -12,6 +12,7 @@ export function Navbar() {
   const isHome = pathname === '/';
 
   const [scrolled, setScrolled] = useState(false);
+  const [inCommunityStories, setInCommunityStories] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [pinnedDropdown, setPinnedDropdown] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -19,13 +20,29 @@ export function Navbar() {
   const closeTimeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
-    const onScroll = () => {
+    const checkScrollAndSection = () => {
       setScrolled(window.scrollY > 36);
+      const storiesEl = document.getElementById('community-stories');
+      if (storiesEl) {
+        const rect = storiesEl.getBoundingClientRect();
+        const headerBottom = 72;
+        setInCommunityStories(rect.top <= headerBottom && rect.bottom >= headerBottom);
+      } else {
+        setInCommunityStories(false);
+      }
     };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+
+    checkScrollAndSection();
+    window.addEventListener('scroll', checkScrollAndSection, { passive: true });
+    window.addEventListener('resize', checkScrollAndSection, { passive: true });
+    const settleTimer = window.setTimeout(checkScrollAndSection, 250);
+
+    return () => {
+      window.removeEventListener('scroll', checkScrollAndSection);
+      window.removeEventListener('resize', checkScrollAndSection);
+      window.clearTimeout(settleTimer);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     setOpenDropdown(null);
@@ -66,60 +83,22 @@ export function Navbar() {
     }, 150);
   };
 
-  const isTransparentMode = isHome && !scrolled && !openDropdown;
+  const isTransparentMode = isHome && !scrolled && !openDropdown && !inCommunityStories;
+  const isMaroonMode = inCommunityStories && !isTransparentMode;
+  const isDarkTextMode = !isTransparentMode && !isMaroonMode;
 
   return (
     <>
       <header
         ref={navRef}
-        className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
+        className={`fixed inset-x-0 top-0 z-40 transition-colors duration-500 ${
           isTransparentMode
             ? 'bg-gradient-to-b from-[#38282B]/75 via-[#38282B]/35 to-transparent text-[#FBF6EF]'
-            : 'bg-[#FBF6EF]/97 backdrop-blur-md text-[#38282B] shadow-[0_6px_30px_rgba(56,40,43,0.08)] border-b border-[#E5D9C8]'
+            : isMaroonMode
+              ? 'bg-[#59212F]/97 backdrop-blur-md text-[#FBF6EF] shadow-[0_6px_30px_rgba(18,6,10,0.35)] border-b border-[#C7A66A]/35'
+              : 'bg-[#FBF6EF]/97 backdrop-blur-md text-[#38282B] shadow-[0_6px_30px_rgba(56,40,43,0.08)] border-b border-[#E5D9C8]'
         }`}
       >
-        {/* Slim Institutional Announcement Bar */}
-        <div
-          className={`transition-colors duration-300 border-b ${
-            isTransparentMode
-              ? 'bg-[#702C3B]/90 border-[#C7A66A]/30 text-[#FBF6EF]'
-              : 'bg-[#702C3B] border-[#58202D] text-[#FBF6EF]'
-          }`}
-        >
-          <div className="mx-auto flex max-w-[84rem] items-center justify-between px-4 sm:px-6 lg:px-8 py-1.5 text-[11px] sm:text-xs">
-            <div className="flex items-center gap-2.5 truncate">
-              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C7A66A]" aria-hidden="true" />
-              <Link
-                to="/apply-online/"
-                className="font-medium tracking-wide hover:text-[#C7A66A] transition-colors truncate"
-              >
-                {INSTITUTION.admissionBanner}
-              </Link>
-            </div>
-            <div className="hidden md:flex items-center gap-5 text-[11px] text-[#FBF6EF]/90">
-              <a
-                href={`mailto:${INSTITUTION.contact.email}`}
-                className="inline-flex items-center gap-1.5 hover:text-[#C7A66A] transition-colors"
-              >
-                <Mail className="h-3 w-3 text-[#C7A66A]" aria-hidden="true" />
-                <span>{INSTITUTION.contact.email}</span>
-              </a>
-              <span className="text-[#C7A66A]/40" aria-hidden="true">
-                |
-              </span>
-              <a
-                href={`tel:${INSTITUTION.contact.primaryMobileRaw}`}
-                className="inline-flex items-center gap-1.5 hover:text-[#C7A66A] transition-colors"
-              >
-                <Phone className="h-3 w-3 text-[#C7A66A]" aria-hidden="true" />
-                <span>
-                  {INSTITUTION.contact.landlineHeaderAndContact} / {INSTITUTION.contact.primaryMobile}
-                </span>
-              </a>
-            </div>
-          </div>
-        </div>
-
         {/* Main Navigation Row */}
         <div className="mx-auto flex h-16 sm:h-[4.5rem] max-w-[84rem] items-center justify-between gap-2 px-3 sm:px-6 lg:px-8">
           <Link to="/" className="group flex items-center gap-2.5 sm:gap-3 min-w-0">
@@ -127,14 +106,14 @@ export function Navbar() {
             <div className="min-w-0">
               <span
                 className={`block truncate font-editorial text-base sm:text-xl font-semibold tracking-tight leading-none transition-colors ${
-                  isTransparentMode ? 'text-[#FBF6EF]' : 'text-[#702C3B]'
+                  isDarkTextMode ? 'text-[#702C3B]' : 'text-[#FBF6EF]'
                 }`}
               >
                 {INSTITUTION.name}
               </span>
               <span
                 className={`block truncate mt-1 text-[10px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.18em] transition-colors ${
-                  isTransparentMode ? 'text-[#C7A66A]' : 'text-[#7F602A]'
+                  isDarkTextMode ? 'text-[#7F602A]' : 'text-[#C7A66A]'
                 }`}
               >
                 {INSTITUTION.locationShort}
@@ -152,7 +131,7 @@ export function Navbar() {
                     key={group.label}
                     to={group.path}
                     className={`relative px-3 py-2 text-[13px] font-medium tracking-wide transition-colors group ${
-                      isTransparentMode
+                      !isDarkTextMode
                         ? isActive
                           ? 'text-[#C7A66A]'
                           : 'text-[#FBF6EF]/95 hover:text-[#C7A66A]'
@@ -195,7 +174,7 @@ export function Navbar() {
                       }
                     }}
                     className={`relative inline-flex items-center gap-1 px-3 py-2 text-[13px] font-medium tracking-wide transition-colors group ${
-                      isTransparentMode
+                      !isDarkTextMode
                         ? isGroupActive || isOpen
                           ? 'text-[#C7A66A]'
                           : 'text-[#FBF6EF]/95 hover:text-[#C7A66A]'
@@ -279,8 +258,8 @@ export function Navbar() {
             <Link
               to="/apply-online/"
               className={`hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-all duration-300 ${
-                isTransparentMode
-                  ? 'bg-[#FBF6EF] text-[#702C3B] hover:bg-[#C7A66A] hover:text-[#38282B]'
+                !isDarkTextMode
+                  ? 'bg-[#FBF6EF] text-[#59212F] hover:bg-[#C7A66A] hover:text-[#38282B]'
                   : 'bg-[#702C3B] text-[#FBF6EF] hover:bg-[#963F50]'
               }`}
             >
@@ -293,7 +272,7 @@ export function Navbar() {
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
               className={`inline-flex h-11 w-11 items-center justify-center lg:hidden border transition-colors ${
-                isTransparentMode
+                !isDarkTextMode
                   ? 'border-[#FBF6EF]/35 text-[#FBF6EF] hover:bg-[#FBF6EF]/15'
                   : 'border-[#702C3B]/25 text-[#702C3B] hover:bg-[#702C3B] hover:text-[#FBF6EF]'
               }`}

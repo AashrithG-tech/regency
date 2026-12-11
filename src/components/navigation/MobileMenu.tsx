@@ -76,11 +76,6 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               </button>
             </div>
 
-            {/* Announcement strip */}
-            <div className="bg-[#702C3B] px-6 py-2.5 text-xs font-medium tracking-wide text-[#FBF6EF]">
-              {INSTITUTION.admissionBanner}
-            </div>
-
             {/* Links */}
             <div className="flex-1 divide-y divide-[#E5D9C8]/80 px-6 py-4">
               {PRIMARY_NAVIGATION.map((group) => {

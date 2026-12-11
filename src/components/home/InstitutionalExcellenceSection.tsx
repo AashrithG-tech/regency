@@ -72,7 +72,7 @@ export function InstitutionalExcellenceSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#702C3B] text-[#FBF6EF] py-20 sm:py-28"
+      className="relative overflow-hidden bg-[#702C3B] text-[#FBF6EF] py-14 sm:py-20"
     >
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#C7A66A]/60 to-transparent"
@@ -110,7 +110,7 @@ export function InstitutionalExcellenceSection() {
                     {isVerified ? stat.reportingPeriod : 'Legacy Site Highlight'}
                   </span>
 
-                  <div className="mt-4 font-editorial text-5xl sm:text-6xl font-semibold text-[#FBF6EF] tracking-tight">
+                  <div className="mt-3 font-editorial text-4xl sm:text-5xl font-semibold text-[#FBF6EF] tracking-tight">
                     {isVerified ? (
                       <CountUpStat
                         numericValue={stat.numericValue}

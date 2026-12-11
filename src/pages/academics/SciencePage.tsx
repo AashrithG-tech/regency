@@ -76,16 +76,20 @@ export function SciencePage() {
 
             <div className="lg:col-span-6 grid grid-cols-2 gap-4">
               <RevealImage>
-                <ImagePlaceholder imageId="physicsLab" aspectClass="aspect-[4/3]" />
+                <ImagePlaceholder imageId="physicsLab" aspectClass="aspect-[3/2]" />
               </RevealImage>
               <RevealImage delay={0.08}>
-                <ImagePlaceholder imageId="chemistryLab" aspectClass="aspect-[4/3]" />
+                <ImagePlaceholder imageId="chemistryLab" aspectClass="aspect-[3/2]" />
               </RevealImage>
               <RevealImage delay={0.12}>
-                <ImagePlaceholder imageId="biologyLab" aspectClass="aspect-[4/3]" />
+                <ImagePlaceholder
+                  imageId="biologyLab"
+                  aspectClass="aspect-[3/2]"
+                  imgClassName="object-[46%_center]"
+                />
               </RevealImage>
               <RevealImage delay={0.16}>
-                <ImagePlaceholder imageId="computerLab" aspectClass="aspect-[4/3]" />
+                <ImagePlaceholder imageId="computerLab" aspectClass="aspect-[3/2]" />
               </RevealImage>
             </div>
           </div>
@@ -99,7 +103,11 @@ export function SciencePage() {
             <RevealText key={prog.id} delay={idx * 0.08}>
               <div className="grid grid-cols-1 gap-8 border border-[#E5D9C8] bg-[#FBF6EF] p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
                 <div className="lg:col-span-5">
-                  <ImagePlaceholder imageId={prog.imageId} aspectClass="aspect-[4/3]" />
+                  <ImagePlaceholder
+                    imageId={prog.imageId}
+                    aspectClass={prog.id === 'pcmb' ? 'aspect-[16/10]' : 'aspect-[3/2]'}
+                    imgClassName="object-[46%_center]"
+                  />
                 </div>
                 <div className="lg:col-span-7 space-y-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">

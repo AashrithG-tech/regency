@@ -1,10 +1,14 @@
 import type { AchievementItem } from '@/types';
 
 /**
- * Achievements & Toppers preserved from regencypucollege.com/achievements/.
- * Exact marks/percentages from legacy image banners are left as configurable placeholders
- * pending official text verification from college management.
+ * Select the 3 achievement IDs featured in the homepage "Academic & Co-Curricular Honor" section.
+ * Remaining achievements remain published on the dedicated /achievements/ page.
  */
+export const FEATURED_HONOR_IDS: string[] = [
+  'sameeksha-pratibha-puraskar',
+  'yuvaraj-soft-tennis',
+  'kcet-merit-achievers',
+];
 export const ACHIEVEMENTS: AchievementItem[] = [
   {
     id: 'sameeksha-pratibha-puraskar',

@@ -11,7 +11,7 @@ interface FacilityCardProps {
 export function FacilityCard({
   facility,
   index = 0,
-  aspectClass = 'aspect-[4/3]',
+  aspectClass = 'aspect-[3/2]',
 }: FacilityCardProps) {
   return (
     <article className="group flex flex-col border border-[#E5D9C8] bg-[#FBF6EF] overflow-hidden transition-all duration-500 hover:border-[#702C3B]/40 hover:shadow-[0_16px_40px_rgba(56,40,43,0.08)]">

@@ -12,11 +12,20 @@ export function PageTransition({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (hash) {
-      const target = document.querySelector(hash);
-      if (target) {
-        target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
-        return;
-      }
+      let attempts = 0;
+      const scrollToTarget = () => {
+        const target = document.querySelector(hash);
+        if (target) {
+          target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+          return;
+        }
+        attempts += 1;
+        if (attempts < 12) {
+          window.setTimeout(scrollToTarget, 80);
+        }
+      };
+      scrollToTarget();
+      return;
     }
 
     if (lenis) {
