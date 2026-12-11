@@ -74,16 +74,13 @@ export function TestimonialVideoModal({
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') handleClose();
     };
-    const onPreviewExpired = () => handleClose();
     window.addEventListener('keydown', onKeyDown);
-    window.addEventListener('regency:preview-expired', onPreviewExpired);
 
     window.setTimeout(() => closeBtnRef.current?.focus(), 60);
 
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
-      window.removeEventListener('regency:preview-expired', onPreviewExpired);
       previousFocusRef.current?.focus();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

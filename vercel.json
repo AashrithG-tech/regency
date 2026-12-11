@@ -3,24 +3,9 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "proxy": {
-    "entrypoint": "proxy.ts"
-  },
   "rewrites": [
     {
-      "source": "/review/:path*",
-      "destination": "/gate.html"
-    },
-    {
-      "source": "/preview-expired/:path*",
-      "destination": "/gate.html"
-    },
-    {
-      "source": "/preview-expired",
-      "destination": "/gate.html"
-    },
-    {
-      "source": "/((?!api/|assets/|images/|videos/|gate\\.html|favicon|robots\\.txt|sitemap\\.xml).*)",
+      "source": "/(.*)",
       "destination": "/index.html"
     }
   ]

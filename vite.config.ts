@@ -11,39 +11,12 @@ export default defineConfig({
     },
   },
   build: {
-    modulePreload: {
-      polyfill: false,
-    },
     rollupOptions: {
-      input: {
-        main: path.resolve(__dirname, 'index.html'),
-        gate: path.resolve(__dirname, 'gate.html'),
-      },
       output: {
-        manualChunks(id) {
-          if (id.includes('/src/gate/') || id.endsWith('/gate.html')) {
-            return undefined;
-          }
-          if (id.includes('node_modules')) {
-            if (
-              id.includes('react-router-dom') ||
-              id.includes('react-dom') ||
-              id.includes(`${path.sep}react${path.sep}`)
-            ) {
-              return 'vendor';
-            }
-            if (
-              id.includes('framer-motion') ||
-              id.includes('gsap') ||
-              id.includes('lenis')
-            ) {
-              return 'motion';
-            }
-            if (id.includes('lucide-react')) {
-              return 'icons';
-            }
-          }
-          return undefined;
+        manualChunks: {
+          vendor: ['react', 'react-dom', 'react-router-dom'],
+          motion: ['framer-motion', 'gsap', 'lenis'],
+          icons: ['lucide-react'],
         },
       },
     },

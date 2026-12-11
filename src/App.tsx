@@ -7,7 +7,6 @@ import { MobileStickyActionBar } from '@/components/navigation/MobileStickyActio
 import { PageTransition } from '@/components/layout/PageTransition';
 import { Footer } from '@/components/layout/Footer';
 import { RouteSkeleton } from '@/components/ui/RouteSkeleton';
-import { PreviewSessionGuard } from '@/components/preview/PreviewSessionGuard';
 import { HomePage } from '@/pages/HomePage';
 
 const AboutRegencyPage = lazy(() =>
@@ -95,8 +94,7 @@ export function App() {
 
   return (
     <BrowserRouter>
-      <PreviewSessionGuard>
-        <SmoothScrollProvider>
+      <SmoothScrollProvider>
         <Preloader onComplete={handlePreloaderComplete} />
 
         {/* Skip Link for WCAG Keyboard Accessibility */}
@@ -178,7 +176,6 @@ export function App() {
         <Footer />
         <MobileStickyActionBar />
       </SmoothScrollProvider>
-      </PreviewSessionGuard>
     </BrowserRouter>
   );
 }
